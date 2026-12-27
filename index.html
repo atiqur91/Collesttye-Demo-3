@@ -4,21 +4,34 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Colle$ttye – Noida Rapper | MR Sector 50 &amp; Bluntonomics</title>
-  <meta name="description" content="Official site of Colle$ttye, the Noida rapper behind Bluntonomics featuring Wiz Khalifa via D36 / Sony Music and the 2026 album MR Sector 50." />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://collesttye.com/" />
+  <meta name="description" content="Official site of Colle$ttye, the Noida (UP16) rapper behind Bluntonomics featuring Wiz Khalifa via D36 / Sony Music India and the 2026 album MR Sector 50." />
+  <meta name="keywords" content="Colle$ttye, Collesttye, Noida rapper, UP16 hip hop, Indian hip hop, MR Sector 50, Bluntonomics, Wiz Khalifa, D36, Sony Music India, Habromania, Yakuza, Oliveira, CGPA, Fitoor, Sheher, Dhua Dhua, Delhi NCR rapper" />
+  <meta name="author" content="Colle$ttye" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/images/favicon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/images/favicon-192.png" />
   <link rel="shortcut icon" href="./favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/images/apple-touch-icon.png" />
 
+  <meta property="og:locale" content="en_IN" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Colle$ttye" />
   <meta property="og:title" content="Colle$ttye – Noida Rapper | MR Sector 50 &amp; Bluntonomics" />
-  <meta property="og:description" content="Official site of Colle$ttye, Noida artist behind MR Sector 50 and Bluntonomics ft. Wiz Khalifa." />
-  <meta property="og:url" content="https://collesttye.com/" />
-  <meta property="og:image" content="https://collesttye.com/assets/images/mr-sector-50-cover.jpg" />
+  <meta property="og:description" content="Official site of Colle$ttye, Noida artist behind MR Sector 50 and Bluntonomics ft. Wiz Khalifa via D36 / Sony Music India." />
+  <meta property="og:image" content="./assets/images/mr-sector-50-cover.jpg" />
+  <meta property="og:image:alt" content="Colle$ttye – MR Sector 50 Album Cover" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="1200" />
 
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Colle$ttye – Noida Rapper | MR Sector 50 &amp; Bluntonomics" />
+  <meta name="twitter:description" content="Official site of Colle$ttye, Noida artist behind MR Sector 50 and Bluntonomics ft. Wiz Khalifa via D36 / Sony Music India." />
+  <meta name="twitter:image" content="./assets/images/mr-sector-50-cover.jpg" />
+  <meta name="twitter:image:alt" content="Colle$ttye – MR Sector 50 Album Cover" />
+
+  <link rel="preload" as="image" href="./assets/images/slides/bluntonomics.webp?v=3" type="image/webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
@@ -29,11 +42,18 @@
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebSite",
+        "name": "Colle$ttye",
+        "alternateName": "Collesttye",
+        "description": "Official showcase, discography, and video archive of Noida hip-hop artist Colle$ttye."
+      },
+      {
         "@type": "MusicGroup",
         "name": "Colle$ttye",
         "alternateName": ["Collesttye", "collest"],
-        "url": "https://collesttye.com/",
+        "description": "Colle$ttye is a Noida (UP16) rapper and recording artist known for Bluntonomics featuring Wiz Khalifa (D36 / Sony Music India), MR Sector 50, Habromania, Yakuza: A New Era, and Oliveira.",
         "genre": ["Hip-Hop", "Trap", "Pop", "R&B"],
+        "image": "./assets/images/mr-sector-50-cover.jpg",
         "foundingLocation": { "@type": "Place", "name": "Noida, Uttar Pradesh, India" },
         "sameAs": [
           "https://open.spotify.com/artist/5zyCX6rodkWMsgb2lj8KO1",
@@ -44,23 +64,106 @@
         ]
       },
       {
+        "@type": "MusicRecording",
+        "name": "Bluntonomics",
+        "byArtist": [
+          { "@type": "MusicGroup", "name": "Colle$ttye" },
+          { "@type": "MusicGroup", "name": "Wiz Khalifa" }
+        ],
+        "recordLabel": { "@type": "Organization", "name": "D36 / Sony Music India" },
+        "genre": "Hip-Hop",
+        "url": "https://www.youtube.com/watch?v=5E33sd4LJEA"
+      },
+      {
         "@type": "MusicAlbum",
         "name": "MR Sector 50",
         "datePublished": "2026-09-19",
         "numTracks": 10,
+        "image": "./assets/images/mr-sector-50-cover.jpg",
+        "byArtist": { "@type": "MusicGroup", "name": "Colle$ttye" },
+        "track": [
+          { "@type": "MusicRecording", "position": 1, "name": "Noida Balling", "duration": "PT2M1S" },
+          { "@type": "MusicRecording", "position": 2, "name": "Wankhede", "duration": "PT1M53S" },
+          { "@type": "MusicRecording", "position": 3, "name": "1962", "duration": "PT1M42S" },
+          { "@type": "MusicRecording", "position": 4, "name": "5 Ounce", "duration": "PT1M39S" },
+          { "@type": "MusicRecording", "position": 5, "name": "Naukri", "duration": "PT2M7S" },
+          { "@type": "MusicRecording", "position": 6, "name": "Ricky Bahl", "duration": "PT2M30S" },
+          { "@type": "MusicRecording", "position": 7, "name": "Dhua Dhua ft. Ghildiyal", "duration": "PT2M28S" },
+          { "@type": "MusicRecording", "position": 8, "name": "Savree", "duration": "PT1M32S" },
+          { "@type": "MusicRecording", "position": 9, "name": "Zaalima ft. sufr & anxious", "duration": "PT1M58S" },
+          { "@type": "MusicRecording", "position": 10, "name": "Begum", "duration": "PT1M27S" }
+        ]
+      },
+      {
+        "@type": "MusicAlbum",
+        "name": "Habromania",
+        "datePublished": "2025",
+        "image": "./assets/images/posters/habromania.jpg",
         "byArtist": { "@type": "MusicGroup", "name": "Colle$ttye" }
+      },
+      {
+        "@type": "MusicAlbum",
+        "name": "Yakuza: A New Era",
+        "datePublished": "2024",
+        "albumReleaseType": "https://schema.org/EPRelease",
+        "image": "./assets/images/posters/yakuza.jpg",
+        "byArtist": { "@type": "MusicGroup", "name": "Colle$ttye" }
+      },
+      {
+        "@type": "MusicAlbum",
+        "name": "Oliveira",
+        "datePublished": "2024",
+        "image": "./assets/images/posters/oliveira.jpg",
+        "byArtist": { "@type": "MusicGroup", "name": "Colle$ttye" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Who is Colle$ttye?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Colle$ttye is a Noida (UP16), Delhi NCR rapper and recording artist blending hip-hop, trap, pop, and R&B."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Did Colle$ttye collaborate with Wiz Khalifa?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Colle$ttye released the single Bluntonomics featuring Wiz Khalifa through D36 / Sony Music India."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is Colle$ttye's album MR Sector 50?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MR Sector 50 is Colle$ttye's 10-track studio album released in September 2026, featuring Noida Balling, Wankhede, Dhua Dhua ft. Ghildiyal, Zaalima ft. sufr & anxious, and Begum."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I book Colle$ttye for live shows or collaborations?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bookings and management inquiries for Colle$ttye are handled by @flipside.org.in and via Instagram at @collesttye."
+            }
+          }
+        ]
       }
     ]
   }
   </script>
 
-  <!-- Core Exact Libraries Matching Jealous Stack -->
-  <script src="https://cdn.jsdelivr.net/npm/poly-decomp@0.3.0/build/decomp.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/matter.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie.min.js" defer></script>
+  <!-- Core Libraries Bundled Locally (100% Self-Contained) -->
+  <script src="./assets/js/vendor/decomp.min.js" defer></script>
+  <script src="./assets/js/vendor/matter.min.js" defer></script>
+  <script src="./assets/js/vendor/gsap.min.js" defer></script>
+  <script src="./assets/js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="./assets/js/vendor/lenis.min.js" defer></script>
+  <script src="./assets/js/vendor/lottie.min.js" defer></script>
   <script type="module" src="./assets/js/app.js"></script>
 </head>
 <body class="is--home is--loading">
@@ -77,9 +180,9 @@
   <!-- Persistent Header (Hidden on Home, Visible on Work / Releases) -->
   <header class="c-header--inner">
     <a href="#home" class="c-header--inner_logo" aria-label="Colle$ttye Home">
-      <!-- Desktop: Genuine lottie-web SVG player rendering ./assets/json/logo.json (exact Jealous 30fps 270f format) -->
+      <!-- Desktop: Lottie SVG player rendering ./assets/json/logo.json -->
       <div class="o-logo o-logo--desktop" data-lottie-logo aria-hidden="true"></div>
-      <!-- Mobile (<=768px): Exact Jealous compact C • mark -->
+      <!-- Mobile (<=768px): Compact C • mark -->
       <svg class="o-logo o-logo--mobile" viewBox="0 0 80 55" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <g fill="#fffeff">
           <path transform="translate(2 1)" d="M 47.26 43.47 A 26.76 26.46 0 1 1 47.26 9.45 L 39.63 15.08 A 16.80 17.70 0 1 0 39.63 37.84 Z"/>
@@ -108,7 +211,7 @@
     <a href="#work/bluntonomics" class="c-primary-navigation--credits button--underline" data-credits-link data-close-drawers>Credits</a>
   </nav>
 
-  <!-- 50vw Black Slideout: Releases (1:1 Replica of Directors Drawer) -->
+  <!-- 50vw Black Slideout: Discography -->
   <aside class="c-slideout--inner" data-slideout="releases" aria-label="Discography">
     <button type="button" class="c-primary-navigation--close button--underline-side" data-close-drawers>Close</button>
     <div class="c-loop-mask" data-wheel-loop="releases">
@@ -116,7 +219,7 @@
     </div>
   </aside>
 
-  <!-- 50vw Black Slideout: Contact (1:1 4-Block Replica of Jealous Contact) -->
+  <!-- 50vw Black Slideout: Contact -->
   <aside class="c-slideout--inner" data-slideout="contact" aria-label="Contact">
     <button type="button" class="c-primary-navigation--close button--underline-side" data-close-drawers>Close</button>
     <div class="c-contact--contact-container">
@@ -142,7 +245,7 @@
 
   <!-- Main Single-Page Canvas -->
   <main id="spa-main">
-    <h1 class="sr-only">Colle$ttye – Noida Rapper | MR Sector 50 &amp; Bluntonomics ft. Wiz Khalifa</h1>
+    <h1 id="page-h1" class="sr-only">Colle$ttye – Noida Rapper | MR Sector 50 &amp; Bluntonomics ft. Wiz Khalifa</h1>
 
     <!-- VIEW 1: HOME (100vh Slideshow + Real Matter.js Physics Canvas) -->
     <section id="view-home" class="view-section c-index" aria-label="Colle$ttye Showcase">
@@ -161,14 +264,14 @@
     <!-- VIEW 2: WORK (80vh Hero + 2-Col 16:9 Grid + Keep Scrolling Next Section) -->
     <section id="view-work" class="view-section" hidden aria-label="Work">
       <div class="c-hero">
-        <h1 class="c-hero--inner_display">Work</h1>
+        <h2 class="c-hero--inner_display">Work</h2>
       </div>
       <div id="work-grid" class="c-work"></div>
       <div id="work-next" class="c-next-work" data-next-hash="#releases/mr-sector-50">
         <div class="c-next-work--inner">
           <p class="c-next-work--inner_display">MR Sector 50</p>
           <div class="c-next-work--inner_background">
-            <img src="./assets/images/mr-sector-50-cover.jpg" alt="" loading="lazy" />
+            <img src="./assets/images/mr-sector-50-cover.jpg" alt="Colle$ttye – MR Sector 50 Album Cover" loading="lazy" />
           </div>
         </div>
         <p class="c-next-work_paragraph">Keep Scrolling</p>
@@ -178,7 +281,7 @@
     <!-- VIEW 3: RELEASES COLLECTION (100vh Hero + 2-Col Grid + Keep Scrolling) -->
     <section id="view-releases" class="view-section" hidden aria-label="Discography">
       <div class="c-hero is-full">
-        <h1 id="collection-title" class="c-hero--inner_display">MR Sector 50</h1>
+        <h2 id="collection-title" class="c-hero--inner_display">MR Sector 50</h2>
         <div class="o-categories--list">
           <span class="o-categories--list_item is-active">All Releases</span>
           <span class="o-categories--list_item" id="collection-meta">2026 Album · 10 Tracks · Noida</span>
@@ -189,7 +292,7 @@
         <div class="c-next-work--inner">
           <p class="c-next-work--inner_display">Bluntonomics</p>
           <div class="c-next-work--inner_background">
-            <img src="https://i.ytimg.com/vi_webp/5E33sd4LJEA/maxresdefault.webp" alt="" loading="lazy" />
+            <img src="./assets/images/posters/bluntonomics.webp" alt="Colle$ttye – Bluntonomics ft. Wiz Khalifa" loading="lazy" />
           </div>
         </div>
         <p class="c-next-work_paragraph">Keep Scrolling</p>

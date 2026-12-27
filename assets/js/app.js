@@ -1,7 +1,7 @@
 import { ARTIST, RELEASES_COLLECTIONS, WORKS } from './data.js';
 
 /**
- * Colle$ttye — Exact 1:1 Replica of showcase.studiothis.co.uk/jealous/
+ * Colle$ttye — Official Single-Page Artist Showcase
  * Uses Matter.js 0.19.0 + poly-decomp, GSAP + ScrollTrigger, and Lenis smooth scroll.
  */
 
@@ -30,29 +30,28 @@ function escapeHtml(v = '') {
     .replaceAll("'", '&#39;');
 }
 
-/* ==================== 1. EXACT JEALOUS VECTOR SVG PATHS (BROWN-PROPORTION GEOMETRY) ==================== */
-// Shared metrics extracted directly from showcase.studiothis.co.uk/jealous/ (#svg-1..#svg-8):
-// Cap height: 51.4 | Overshoot (C, O, S): 52.92 | Vertical stroke: 9.9 | Horizontal bar: 8.8 | Dot: 12.8
+/* ==================== 1. CUSTOM VECTOR SVG GLYPH PATHS ==================== */
+// Shared metrics — Cap height: 51.4 | Overshoot (C, O, S): 52.92 | Vertical stroke: 9.9 | Horizontal bar: 8.8 | Dot: 12.8
 const EXACT_PATHS = {
-  // Exact Jealous #svg-8 outer + inner loop (closed ring for clean evenodd fill, zero slit crack)
+  // Outer + inner loop (closed ring for clean evenodd fill, zero slit crack)
   O_PHYSICS:
     'M 23.2 7.3 C 31.1 7.5 36.8 14 36.8 22 S 31 36.8 22.9 36.8 S 8.8 30.1 8.8 22 S 15.3 7.5 23.2 7.3 V 0 C 10.1 0.2 0.5 9.9 0.5 22 S 9.6 44.1 22.8 44.1 S 45.1 34.2 45.1 22 S 36.2 0 23.1 0 V 7.3 z',
   O_RENDER:
     'M 23.15 0 C 10.1 0.2 0.5 9.9 0.5 22 S 9.6 44.1 22.8 44.1 S 45.1 34.2 45.1 22 S 36.2 0 23.15 0 Z M 23.15 7.3 C 31.1 7.5 36.8 14 36.8 22 S 31 36.8 22.9 36.8 S 8.8 30.1 8.8 22 S 15.3 7.5 23.15 7.3 Z',
-  // Exact O-matched C (same 52.92 overshoot, 9.96 side stroke, 8.76 top/bottom stroke, +-40 deg opening)
+  // O-matched C (same 52.92 overshoot, 9.96 side stroke, 8.76 top/bottom stroke, +-40 deg opening)
   C: 'M 47.26 43.47 A 26.76 26.46 0 1 1 47.26 9.45 L 39.63 15.08 A 16.80 17.70 0 1 0 39.63 37.84 Z',
-  // Exact Jealous #svg-7 L
+  // L glyph
   L: 'M 0 0 H 9.9 V 42.6 H 31.6 V 51.4 H 0 Z',
-  // Exact Jealous #svg-1 E (normalized to origin)
+  // E glyph (normalized to origin)
   E: 'M 0 0 H 30.9 V 8.8 H 9.9 V 19.5 H 25.7 V 28.3 H 9.9 V 42.6 H 31.6 V 51.4 H 0 Z',
-  // Exact Jealous #svg-4 S (normalized to origin) + crisp full-through vertical dollar bar (nonzero union)
+  // S glyph (normalized to origin) + crisp full-through vertical dollar bar (nonzero union)
   S: 'M 6.48 38.45 C 9.42 41.69 13.9 44.11 18.61 44.11 C 23.02 44.11 26.11 41.39 26.11 37.64 C 26.11 31.02 16.55 30.22 9.64 26.17 C 5.6 23.82 2.36 20.29 2.36 14.48 C 2.36 5.29 10.81 0 19.34 0 C 24.56 0 29.41 1.25 34.26 4.85 L 29.11 12.2 C 27.05 10.29 23.6 8.82 20.21 8.82 C 16.46 8.82 12.27 10.44 12.27 14.41 C 12.27 22.72 36.02 20.14 36.02 37.49 C 36.02 46.61 27.86 52.93 18.6 52.93 C 11.69 52.93 5.29 50.06 0 45.21 L 6.47 38.45 Z',
   DOLLAR_BAR: 'M 15.6 -5.5 H 22.2 V 58.4 H 15.6 Z',
-  // Exact Brown-matched T (cap 51.4, bar 8.8, stem 9.9)
+  // T glyph (cap 51.4, bar 8.8, stem 9.9)
   T: 'M 0 0 H 36 V 8.8 H 22.95 V 51.4 H 13.05 V 8.8 H 0 Z',
-  // Exact Brown-matched Y (cap 51.4, diagonal arms matching #svg-6 A weight, stem 9.9)
+  // Y glyph (cap 51.4, stem 9.9)
   Y: 'M 0 0 H 10.7 L 20.2 22.2 L 29.7 0 H 40.4 L 25.15 31.2 V 51.4 H 15.25 V 31.2 Z',
-  // Exact Jealous #svg-3 dot (diameter 12.8, r 6.4)
+  // Period dot (diameter 12.8, r 6.4)
   DOT: 'M 6.4 0 C 10.03 0 12.8 2.78 12.8 6.4 C 12.8 10.03 10.02 12.8 6.4 12.8 C 2.78 12.8 0 10.02 0 6.4 C 0 2.98 2.78 0 6.4 0 Z',
 };
 
@@ -122,7 +121,7 @@ function getMinXY(pts) {
   return { minX, minY };
 }
 
-/* ==================== 2. REAL MATTER.JS PHYSICS HERO (EXACT JEALOUS CONFIG) ==================== */
+/* ==================== 2. REAL MATTER.JS PHYSICS HERO ==================== */
 let physicsCleanup = null;
 
 function initMatterPhysics() {
@@ -170,7 +169,7 @@ function initMatterPhysics() {
     },
   });
 
-  // Exact Jealous Gs() responsive physics sizing adapted for 11 COLLE$TTYE. glyphs (388.4 units vs 290.6):
+  // Responsive physics sizing for 11 COLLE$TTYE. glyphs (388.4 units):
   // Desktop (>768px): 0.25vw (1-row, ~97% width, silky float room)
   // Tablet Portrait & Mobile (<=768px or portrait <=1024px): 0.57vw (+30% bigger bold mobile presence,
   // clean balanced 3-row zero-overlap layout: C O L / L E $ T / T Y E .)
@@ -234,7 +233,7 @@ function initMatterPhysics() {
     const sFactor = baseScale * (def.extraScale || 1);
     const spawnX = Math.round(vw() * sp.x);
     const spawnY = Math.round(vh() * sp.y);
-    // Exact Jealous native Matter.Render styling (creates the authentic faint radial/polygon facet sheen)
+    // Native Matter.Render styling (creates the subtle polygon facet sheen)
     const partRender = {
       fillStyle: '#FFFFFF',
       strokeStyle: '#FFFFFF',
@@ -267,7 +266,7 @@ function initMatterPhysics() {
     } else {
       const rawPts = samplePathVertices(def.physicsD, def.sampleLen || 1);
       const rawMin = getMinXY(rawPts);
-      // Match Jealous bundle.js exactly: Vertices.scale BEFORE Bodies.fromVertices(..., flagInternal = true)
+      // Vertices.scale before Bodies.fromVertices(..., flagInternal = true)
       const scaledPts = Vertices.scale(rawPts.map((p) => ({ x: p.x, y: p.y })), sFactor, sFactor);
       body = Bodies.fromVertices(
         0,
@@ -283,7 +282,7 @@ function initMatterPhysics() {
 
       if (body) {
         if (def.type === 'o') {
-          // Exact Jealous #svg-8 invisible inner circle so O remains rigid and blocks smaller glyphs
+          // Invisible inner circle so O remains rigid and blocks smaller glyphs
           const bw = body.bounds.max.x - body.bounds.min.x;
           const bh = body.bounds.max.y - body.bounds.min.y;
           const innerRatio = desktopMode ? 0.36 : 0.25;
@@ -322,7 +321,7 @@ function initMatterPhysics() {
     }
   });
 
-  // Exact Jealous invisible boundary walls (top starts 100vh higher until letters drop in)
+  // Invisible boundary walls (top starts 100vh higher until letters drop in)
   const wallOpts = { isStatic: true, restitution: RESTITUTION, render: hiddenRender };
   const topWall = Bodies.rectangle(vw() / 2, -vh() - WALL_THICK / 2, vw() * 3, WALL_THICK, wallOpts);
   const bottomWall = Bodies.rectangle(vw() / 2, vh() + WALL_THICK / 2, vw() * 3, WALL_THICK, wallOpts);
@@ -332,7 +331,7 @@ function initMatterPhysics() {
 
   World.add(engine.world, [...letterBodies, topWall, bottomWall, leftWall, rightWall]);
 
-  // Exact Jealous MouseConstraint config
+  // MouseConstraint config
   const mouse = Mouse.create(canvas);
   mouse.pixelRatio = window.devicePixelRatio || 1;
   const mouseConstraint = MouseConstraint.create(engine, {
@@ -348,7 +347,7 @@ function initMatterPhysics() {
   window.addEventListener('mouseup', releaseMouse);
   window.addEventListener('touchend', releaseMouse, { passive: true });
 
-  // Exact Jealous Gs() fixed-timestep physics loop (M = 8.333ms, max delta clamp = 100ms)
+  // Fixed-timestep physics loop (M = 8.333ms, max delta clamp = 100ms)
   const FIXED_STEP = 1000 / 60 / 2;
   const MAX_DELTA = 100;
   let rafId = 0;
@@ -356,8 +355,8 @@ function initMatterPhysics() {
   let accumulator = 0;
   let elapsed = 0;
 
-  // Exact Jealous gravity magnitude, interval & cycle (F=1 Down -> 2 Up -> 3 Right -> 4 Left)
-  // Mobile & portrait tablets (twoRowMode) use Jealous's gentler 0.5x floaty gravity so letters never slam.
+  // Gravity magnitude, interval & cycle (F=1 Down -> 2 Up -> 3 Right -> 4 Left)
+  // Mobile & portrait tablets (twoRowMode) use gentler 0.5x floaty gravity so letters never slam.
   const B = initW;
   const N = twoRowMode ? 3000 * (B / 540) : 3000 * (B / 1280);
   const H_GRAV = (twoRowMode ? 0.5 : 1) * (twoRowMode ? 540 / B : 1280 / B);
@@ -365,7 +364,7 @@ function initMatterPhysics() {
   engine.gravity.x = 0;
   engine.gravity.y = H_GRAV;
 
-  // Exact Jealous z() staggered safety drop for any glyph still above viewport after N ms
+  // Staggered safety drop for any glyph still above viewport after N ms
   function releaseTopWall() {
     if (topLocked) return;
     const W = vw();
@@ -383,7 +382,7 @@ function initMatterPhysics() {
     topLocked = true;
   }
 
-  // Exact Jealous beforeUpdate: clamp mouse coordinates inside viewport and max body speed <= 40
+  // Clamp mouse coordinates inside viewport and max body speed <= 40
   const onBeforeUpdate = () => {
     const W = vw();
     const H = vh();
@@ -399,7 +398,7 @@ function initMatterPhysics() {
     }
   };
 
-  // Exact Jealous afterUpdate: bounce-clamp inside viewport & track elapsed <= N for z()
+  // Bounce-clamp inside viewport & track elapsed <= N for safety drop
   const onAfterUpdate = () => {
     const W = vw();
     const H = vh();
@@ -492,7 +491,7 @@ function initMatterPhysics() {
   };
   window.addEventListener('resize', onResize);
 
-  // Start exact Jealous Render + fixed-timestep RAF loop
+  // Start Render + fixed-timestep RAF loop
   Render.run(render);
   const stepLoop = (now) => {
     if (now !== undefined) {
@@ -558,7 +557,7 @@ function initCursor() {
     const overNext = e.target.closest('.c-next-work');
     const overBackdrop = (state.menuOpen || state.slideout) && e.target.closest('.c-background');
     const overMp4 = e.target.closest('[data-single-mp4]');
-    // Match Jealous exactly: full 1vw dot + floating label ("View" / "Scroll" / "Close" / "Play" / "Pause")
+    // 1vw dot + floating label ("View" / "Scroll" / "Close" / "Play" / "Pause")
     let label = '';
     if (overBackdrop) label = 'Close';
     else if (overCard) label = 'View';
@@ -635,7 +634,7 @@ function initSlideshow() {
     }
   }, 6000);
 
-  // Wheel changes background slides just like Jealous Observer
+  // Wheel changes background slides on home view
   window.addEventListener(
     'wheel',
     (e) => {
@@ -745,7 +744,7 @@ function initWheelLoop(selector) {
   const mask = list?.parentElement;
   if (!list || !mask) return;
 
-  // Match Jealous exactly: NO auto-scroll — poised centered loop driven smoothly by wheel / touch drag
+  // NO auto-scroll — poised centered loop driven smoothly by wheel / touch drag
   let targetY = 0;
   let currentY = 0;
   let half = 0;
@@ -1076,7 +1075,7 @@ function setupNextWorkTrigger(containerSelector) {
   const para = section && qs('.c-next-work_paragraph', section);
   if (!section || !inner) return;
 
-  // Exact Jealous scrubbed parallax: yPercent -50 -> 0, autoAlpha 0.25 -> 1
+  // Scrubbed parallax: yPercent -50 -> 0, autoAlpha 0.25 -> 1
   const tl = window.gsap.timeline({ paused: true });
   tl.fromTo(
     inner,
@@ -1240,7 +1239,7 @@ function navigateWithSlide(hash, dir) {
   navigate(hash);
 }
 
-/** Exact Jealous TransitionLeft / TransitionRight dual-panel slide (duration: 1s, ease: 'power4.out'). */
+/** Dual-panel horizontal slide transition (duration: 1s, ease: 'power4.out'). */
 function runHorizontalSlide(sectionEl, dir, swapContentFn) {
   if (!sectionEl || !window.gsap) {
     swapContentFn();
@@ -1297,6 +1296,21 @@ function runHorizontalSlide(sectionEl, dir, swapContentFn) {
   tl.fromTo(sectionEl, { xPercent: inX }, { xPercent: 0, duration: 1, ease: 'power4.out' }, 0);
 }
 
+function updateSeoMeta(title, desc, h1Text) {
+  document.title = title;
+  const setMeta = (sel, val) => {
+    const el = qs(sel);
+    if (el && val) el.setAttribute('content', val);
+  };
+  setMeta('meta[name="description"]', desc);
+  setMeta('meta[property="og:title"]', title);
+  setMeta('meta[property="og:description"]', desc);
+  setMeta('meta[name="twitter:title"]', title);
+  setMeta('meta[name="twitter:description"]', desc);
+  const h1 = qs('#page-h1');
+  if (h1 && h1Text) h1.textContent = h1Text;
+}
+
 function handleRoute() {
   closeDrawers();
   clearCursorLabel();
@@ -1312,6 +1326,12 @@ function handleRoute() {
 
   if (section === 'work' && slug) {
     killNextWorkTriggers();
+    const item = WORKS.find((w) => w.slug === slug) || WORKS[0];
+    updateSeoMeta(
+      `${item.title} | Colle$ttye`,
+      `${item.title} — ${item.subtitle}. Official visual and streaming links from Noida rapper Colle$ttye.`,
+      `${item.title} – ${item.subtitle}`
+    );
     const wasSingle = state.route === 'work-single';
     state.route = 'work-single';
     document.body.classList.add('work-single');
@@ -1331,6 +1351,11 @@ function handleRoute() {
   }
 
   if (section === 'work') {
+    updateSeoMeta(
+      'Work & Music Videos – Colle$ttye | Discography',
+      'Explore all 20 official releases and music videos by Colle$ttye including Bluntonomics ft. Wiz Khalifa, MR Sector 50, Dhua Dhua, CGPA, Fitoor, and Carter.',
+      'Colle$ttye – Work, Official Music Videos & Discography'
+    );
     state.route = 'work';
     document.body.classList.add('is--scrollable');
     showView('view-work');
@@ -1357,6 +1382,12 @@ function handleRoute() {
   }
 
   if (section === 'releases' && slug) {
+    const col = RELEASES_COLLECTIONS.find((c) => c.slug === slug) || RELEASES_COLLECTIONS[0];
+    updateSeoMeta(
+      `${col.title} – Colle$ttye | Discography`,
+      `${col.title} (${col.meta}) by Noida hip-hop artist Colle$ttye. Stream and watch official visuals.`,
+      `Colle$ttye – ${col.title} (${col.meta})`
+    );
     const wasReleases = state.route === 'releases';
     state.route = 'releases';
     document.body.classList.add('is--scrollable');
@@ -1386,6 +1417,11 @@ function handleRoute() {
     return;
   }
 
+  updateSeoMeta(
+    'Colle$ttye – Noida Rapper | MR Sector 50 & Bluntonomics',
+    'Official site of Colle$ttye, the Noida (UP16) rapper behind Bluntonomics featuring Wiz Khalifa via D36 / Sony Music India and the 2026 album MR Sector 50.',
+    'Colle$ttye – Noida Rapper | MR Sector 50 & Bluntonomics ft. Wiz Khalifa'
+  );
   killNextWorkTriggers();
   state.route = 'home';
   document.body.classList.add('is--home');
@@ -1420,7 +1456,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Exact Jealous entry reveal: drop the opacity guard immediately on ready so staggered CSS delays
+  // Staggered entry reveal: drop the opacity guard immediately on ready so CSS delays
   // reveal main + falling letters (0.2s), header menu (0.6s), and edge nav/cursor (1.6s) over 2s.
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {

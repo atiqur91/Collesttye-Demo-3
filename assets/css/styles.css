@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Colle$ttye — Exact 1:1 Replica of showcase.studiothis.co.uk/jealous/
+   Colle$ttye — Official Single-Page Artist Showcase
    Monochrome (#000 / #fff / #404040), Title Case, 0px corners, difference blend
    ========================================================================== */
 
@@ -866,7 +866,7 @@ body.menu--active .c-primary-navigation {
   color: var(--muted);
 }
 
-/* Bottom Scrubbed Next Section (Exact Jealous c-next-work) */
+/* Bottom Scrubbed Next Section */
 .c-next-work {
   position: relative;
   height: 100vh;
