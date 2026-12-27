@@ -203,13 +203,9 @@ button {
 }
 
 /* ==================== CUSTOM DIFFERENCE CURSOR ==================== */
-@media (pointer: fine) {
-  body.has-custom-cursor,
-  body.has-custom-cursor a,
-  body.has-custom-cursor button,
-  body.has-custom-cursor canvas {
-    cursor: none;
-  }
+body.video--playing_hide,
+body.video--playing_hide .o-video-wrapper video {
+  cursor: none;
 }
 
 .o-cursor {
@@ -226,7 +222,6 @@ button {
   color: #ffffff;
   mix-blend-mode: difference;
   pointer-events: none;
-  transform: translate(-50%, -50%);
   transition: width 0.5s cubic-bezier(0.5, 0, 0, 1), height 0.5s cubic-bezier(0.5, 0, 0, 1), opacity 2s var(--ease-expo);
   display: flex;
   align-items: center;

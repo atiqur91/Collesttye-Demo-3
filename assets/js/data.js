@@ -1,7 +1,8 @@
 /**
  * Colle$ttye — Catalog & Content Data
  */
-export const ARTIST = {
+(function () {
+const ARTIST = {
   name: 'Colle$ttye',
   origin: 'Noida (UP16), Delhi NCR, India',
   mgmt: '@flipside.org.in',
@@ -14,7 +15,7 @@ export const ARTIST = {
   aftermovieMp4: './assets/media/judgement-day-aftermovie.mp4',
 };
 
-export const RELEASES_COLLECTIONS = [
+const RELEASES_COLLECTIONS = [
   {
     slug: 'mr-sector-50',
     title: 'MR Sector 50',
@@ -47,7 +48,7 @@ export const RELEASES_COLLECTIONS = [
   },
 ];
 
-export const WORKS = [
+const WORKS = [
   {
     slug: 'bluntonomics',
     collection: 'wiz-khalifa',
@@ -332,3 +333,6 @@ export const WORKS = [
     youtubeUrl: 'https://www.youtube.com/watch?v=Ypr7CDz7NUc',
   },
 ];
+
+window.COLLESTTYE_DATA = { ARTIST, RELEASES_COLLECTIONS, WORKS };
+})();

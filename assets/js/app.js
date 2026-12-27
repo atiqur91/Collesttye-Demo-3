@@ -1,4 +1,5 @@
-import { ARTIST, RELEASES_COLLECTIONS, WORKS } from './data.js';
+(function () {
+const { ARTIST, RELEASES_COLLECTIONS, WORKS } = window.COLLESTTYE_DATA;
 
 /**
  * Colle$ttye — Official Single-Page Artist Showcase
@@ -538,20 +539,27 @@ function initCursor() {
   if (!cursor || !window.matchMedia('(pointer: fine)').matches) return;
   document.body.classList.add('has-custom-cursor');
 
-  const moveX = window.gsap ? window.gsap.quickTo(cursor, 'left', { duration: 0.22, ease: 'power2.out' }) : null;
-  const moveY = window.gsap ? window.gsap.quickTo(cursor, 'top', { duration: 0.22, ease: 'power2.out' }) : null;
+  if (window.gsap) {
+    window.gsap.set(cursor, { xPercent: -100, yPercent: -100 });
+  }
 
   window.addEventListener('mousedown', () => cursor.classList.add('is--pressed'));
   window.addEventListener('mouseup', () => cursor.classList.remove('is--pressed'));
 
-  window.addEventListener('mousemove', (e) => {
+  document.addEventListener('pointermove', (e) => {
     cursor.classList.add('is-visible');
-    if (moveX && moveY) {
-      moveX(e.clientX);
-      moveY(e.clientY);
+    if (window.gsap) {
+      window.gsap.to(cursor, {
+        duration: 0.5,
+        ease: 'power1.out',
+        x: e.clientX,
+        y: e.clientY,
+        xPercent: -50,
+        yPercent: -50,
+        overwrite: 'auto',
+      });
     } else {
-      cursor.style.left = `${e.clientX}px`;
-      cursor.style.top = `${e.clientY}px`;
+      cursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
     }
     const overCard = e.target.closest('.c-work--item_inner');
     const overNext = e.target.closest('.c-next-work');
@@ -586,17 +594,22 @@ function initKineticLogo() {
     logoLottieAnim.destroy();
     logoLottieAnim = null;
   }
-  logoLottieAnim = window.lottie.loadAnimation({
+  const lottieConfig = {
     container,
     renderer: 'svg',
     loop: true,
     autoplay: true,
-    path: './assets/json/logo.json?v=2',
     rendererSettings: {
       preserveAspectRatio: 'xMidYMid meet',
       progressiveLoad: false,
     },
-  });
+  };
+  if (window.COLLESTTYE_LOGO_DATA) {
+    lottieConfig.animationData = JSON.parse(JSON.stringify(window.COLLESTTYE_LOGO_DATA));
+  } else {
+    lottieConfig.path = './assets/json/logo.json?v=2';
+  }
+  logoLottieAnim = window.lottie.loadAnimation(lottieConfig);
 }
 
 /* ==================== 4. GSAP HOME SLIDESHOW WITH INNER PARALLAX ==================== */
@@ -1507,3 +1520,4 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 });
+})();
