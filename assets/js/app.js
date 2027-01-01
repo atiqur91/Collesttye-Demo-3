@@ -1060,7 +1060,6 @@ function renderSingleWork(slug) {
     wrap.innerHTML += `
       <div class="o-video-wrapper--controls">
         <button type="button" class="button--underline" data-yt-play="${escapeHtml(item.youtubeId)}" data-yt-title="${escapeHtml(item.title)}">Play</button>
-        <span style="color:#8a8a8a;font-weight:400;">Official Visual</span>
         <a href="${escapeHtml(item.youtubeUrl)}" target="_blank" rel="noopener noreferrer" class="button--underline">YouTube ↗</a>
       </div>`;
     qs('[data-yt-play]', wrap)?.addEventListener('click', () => {

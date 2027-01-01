@@ -1153,6 +1153,14 @@ body.video--playing_hide .c-work-single--inner_close {
   border-top: 1px solid #242424;
   font-size: var(--font-size-01);
 }
+.c-work-single--inner_foot:has(.c-work-single--tracks-modal:not([hidden])) {
+  padding-top: 1vw;
+  background: #000000;
+  border-top: 1px solid #242424;
+}
+.c-work-single--inner_foot:has(.c-work-single--tracks-modal:not([hidden])) .c-work-single--tracks-modal {
+  background: transparent;
+}
 .c-work-single--tracks-modal[hidden] {
   display: none;
 }
@@ -1171,6 +1179,33 @@ body.video--playing_hide .c-work-single--inner_close {
   font-weight: 400;
   padding: 0.35vw 0;
   border-bottom: 1px solid #1b1b1b;
+}
+
+@media (min-width: 769px) {
+  .c-work-single--inner_foot {
+    left: 50%;
+    right: auto;
+    width: 70vw;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1vw 2vw;
+    text-align: left;
+  }
+  .c-work-single--inner_title {
+    margin: 0;
+  }
+  .c-work-single--inner_links {
+    justify-content: flex-end;
+    margin-left: auto;
+  }
+  .c-work-single--tracks-modal {
+    flex: 0 0 100%;
+    width: 100%;
+    margin: 0;
+  }
 }
 
 @media (max-width: 768px) {
