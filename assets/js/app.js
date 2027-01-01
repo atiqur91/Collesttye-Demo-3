@@ -22,6 +22,24 @@ const SLIDES = WORKS.filter((w) => w.homeSlide);
 const qs = (s, r = document) => r.querySelector(s);
 const qsa = (s, r = document) => [...r.querySelectorAll(s)];
 
+let updateBottomWall = null;
+
+function getDisclaimerOffset() {
+  if (!document.body.classList.contains('is--home')) return 0;
+  const el = qs('#site-disclaimer');
+  return el ? Math.round(el.getBoundingClientRect().height) : 0;
+}
+
+function syncDisclaimerOffset() {
+  const el = qs('#site-disclaimer');
+  if (!el) return;
+  const h = Math.round(el.getBoundingClientRect().height);
+  if (h > 0) {
+    document.documentElement.style.setProperty('--disclaimer-h', `${h}px`);
+  }
+  if (typeof updateBottomWall === 'function') updateBottomWall();
+}
+
 function escapeHtml(v = '') {
   return String(v)
     .replaceAll('&', '&amp;')
@@ -90,7 +108,18 @@ const GLYPH_DEFS = {
       [13.05, 8.8, 9.9, 42.6],
     ],
   },
-  Y: { type: 'path', physicsD: EXACT_PATHS.Y, extraScale: 1, sampleLen: 3, lineWidth: 0.5 },
+  // Exact non-overlapping convex polygon parts for Y so diagonal arms & corners stay razor-sharp
+  Y: {
+    type: 'polys',
+    extraScale: 1,
+    lineWidth: 0.5,
+    polys: [
+      [{ x: 0, y: 0 }, { x: 10.7, y: 0 }, { x: 20.2, y: 22.2 }, { x: 15.25, y: 31.2 }],
+      [{ x: 29.7, y: 0 }, { x: 40.4, y: 0 }, { x: 25.15, y: 31.2 }, { x: 20.2, y: 22.2 }],
+      [{ x: 20.2, y: 22.2 }, { x: 25.15, y: 31.2 }, { x: 15.25, y: 31.2 }],
+      [{ x: 15.25, y: 31.2 }, { x: 25.15, y: 31.2 }, { x: 25.15, y: 51.4 }, { x: 15.25, y: 51.4 }],
+    ],
+  },
   '.': { type: 'dot', extraScale: 1, lineWidth: 0.5 },
 };
 
@@ -250,6 +279,23 @@ function initMatterPhysics() {
         restitution: RESTITUTION,
         render: partRender,
       });
+    } else if (def.type === 'polys') {
+      const parts = def.polys.map((poly) => {
+        // Scale from origin (0, 0) — NOT Vertices.scale (which scales around each part's own centroid!)
+        const scaled = poly.map((p) => ({ x: p.x * sFactor, y: p.y * sFactor }));
+        const c = Vertices.centre(scaled);
+        return Bodies.fromVertices(c.x, c.y, scaled, {
+          density: DENSITY,
+          restitution: RESTITUTION,
+          render: partRender,
+        }, true);
+      }).filter(Boolean);
+      body = Body.create({
+        parts,
+        density: DENSITY,
+        restitution: RESTITUTION,
+      });
+      Body.setPosition(body, { x: spawnX, y: spawnY });
     } else if (def.type === 'rects') {
       const parts = def.rects.map(([rx, ry, rw, rh]) =>
         Bodies.rectangle((rx + rw / 2) * sFactor, (ry + rh / 2) * sFactor, rw * sFactor, rh * sFactor, {
@@ -322,12 +368,18 @@ function initMatterPhysics() {
     }
   });
 
-  // Invisible boundary walls (top starts 100vh higher until letters drop in)
+  // Invisible boundary walls (top starts 100vh higher until letters drop in; bottom rests on disclaimer footer)
   const wallOpts = { isStatic: true, restitution: RESTITUTION, render: hiddenRender };
   const topWall = Bodies.rectangle(vw() / 2, -vh() - WALL_THICK / 2, vw() * 3, WALL_THICK, wallOpts);
-  const bottomWall = Bodies.rectangle(vw() / 2, vh() + WALL_THICK / 2, vw() * 3, WALL_THICK, wallOpts);
+  const bottomWall = Bodies.rectangle(vw() / 2, vh() - getDisclaimerOffset() + WALL_THICK / 2, vw() * 3, WALL_THICK, wallOpts);
   const leftWall = Bodies.rectangle(-WALL_THICK / 2, vh() / 2, WALL_THICK, vh() * 3, wallOpts);
   const rightWall = Bodies.rectangle(vw() + WALL_THICK / 2, vh() / 2, WALL_THICK, vh() * 3, wallOpts);
+  updateBottomWall = () => {
+    Body.setPosition(bottomWall, {
+      x: vw() / 2,
+      y: vh() - getDisclaimerOffset() + WALL_THICK / 2,
+    });
+  };
   let topLocked = false;
 
   World.add(engine.world, [...letterBodies, topWall, bottomWall, leftWall, rightWall]);
@@ -485,7 +537,7 @@ function initMatterPhysics() {
       }
       mouse.pixelRatio = pr;
       Body.setPosition(topWall, { x: W / 2, y: Math.min(topWall.position.y, -WALL_THICK / 2) });
-      Body.setPosition(bottomWall, { x: W / 2, y: H + WALL_THICK / 2 });
+      Body.setPosition(bottomWall, { x: W / 2, y: H - getDisclaimerOffset() + WALL_THICK / 2 });
       Body.setPosition(rightWall, { x: W + WALL_THICK / 2, y: H / 2 });
       Body.setPosition(leftWall, { x: -WALL_THICK / 2, y: H / 2 });
     }, 150);
@@ -613,6 +665,20 @@ function initKineticLogo() {
 }
 
 /* ==================== 4. GSAP HOME SLIDESHOW WITH INNER PARALLAX ==================== */
+function stopSlideTimer() {
+  clearInterval(state.slideTimer);
+  state.slideTimer = null;
+}
+
+function startSlideTimer() {
+  stopSlideTimer();
+  state.slideTimer = setInterval(() => {
+    if (state.route === 'home' && !state.menuOpen && !state.slideout) {
+      goToSlide(state.slideIdx + 1, 1);
+    }
+  }, 6000);
+}
+
 function initSlideshow() {
   const container = qs('.c-index--background');
   const metaLink = qs('#home-slide-meta');
@@ -626,32 +692,41 @@ function initSlideshow() {
           src="${escapeHtml(item.slidePoster || item.poster)}"
           alt="${escapeHtml(item.title)}"
           class="c-index--background_slide--inner_background"
+          decoding="async"
           ${item.slidePosMobile ? `style="--pos-mobile: ${escapeHtml(item.slidePosMobile)};"` : ''}
-          ${idx === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}
+          ${idx === 0 ? 'fetchpriority="high"' : ''}
         />
       </div>
     </div>`
   ).join('');
 
+  // Pre-decode all 4K slides in GPU memory so first transition never stutters or flashes black
+  qsa('.c-index--background_slide img', container).forEach((img, idx) => {
+    if (idx > 0 && typeof img.decode === 'function') {
+      img.decode().catch(() => {});
+    }
+  });
+
   if (metaLink && homeSec) {
-    metaLink.addEventListener('mouseenter', () => homeSec.classList.add('is--slide-hover'));
-    metaLink.addEventListener('mouseleave', () => homeSec.classList.remove('is--slide-hover'));
+    metaLink.addEventListener('mouseenter', () => {
+      homeSec.classList.add('is--slide-hover');
+      stopSlideTimer();
+    });
+    metaLink.addEventListener('mouseleave', () => {
+      homeSec.classList.remove('is--slide-hover');
+      startSlideTimer();
+    });
   }
 
   updateSlideCaption(0);
-
-  clearInterval(state.slideTimer);
-  state.slideTimer = setInterval(() => {
-    if (state.route === 'home' && !state.menuOpen && !state.slideout) {
-      goToSlide(state.slideIdx + 1, 1);
-    }
-  }, 6000);
+  startSlideTimer();
 
   // Wheel changes background slides on home view
   window.addEventListener(
     'wheel',
     (e) => {
       if (state.route !== 'home' || state.menuOpen || state.slideout || state.slideAnimating) return;
+      if (e.target.closest?.('.c-disclaimer')) return;
       if (Math.abs(e.deltaY) < 18) return;
       goToSlide(state.slideIdx + (e.deltaY > 0 ? 1 : -1), e.deltaY > 0 ? 1 : -1);
     },
@@ -688,42 +763,45 @@ function goToSlide(targetIdx, dir = 1) {
   }
 
   state.slideAnimating = true;
+  startSlideTimer();
   const currInner = qs('.c-index--background_slide--inner', currEl);
   const nextInner = qs('.c-index--background_slide--inner', nextEl);
+
+  window.gsap.killTweensOf([currEl, nextEl, currInner, nextInner].filter(Boolean));
+
   nextEl.classList.add('is-visible', 'is-current');
   currEl.classList.remove('is-current');
 
-  window.gsap.set(nextEl, { yPercent: dir > 0 ? 100 : -100, zIndex: 2 });
-  window.gsap.set(currEl, { yPercent: 0, zIndex: 1 });
-  if (nextInner) window.gsap.set(nextInner, { yPercent: dir > 0 ? -30 : 30 });
+  window.gsap.set(nextEl, { yPercent: dir > 0 ? 100 : -100, zIndex: 2, force3D: true });
+  window.gsap.set(currEl, { yPercent: 0, zIndex: 1, force3D: true });
+  if (nextInner) window.gsap.set(nextInner, { yPercent: dir > 0 ? -30 : 30, force3D: true });
+  if (currInner) window.gsap.set(currInner, { yPercent: 0, force3D: true });
+
+  const tl = window.gsap.timeline({
+    defaults: { duration: 1.5, ease: 'power4.inOut', force3D: true },
+    onStart: () => {
+      nextEl.classList.add('is-visible', 'is-current');
+      currEl.classList.remove('is-current');
+    },
+    onComplete: () => {
+      currEl.classList.remove('is-visible');
+      window.gsap.set(currEl, { yPercent: 0, zIndex: 0, force3D: true });
+      if (currInner) window.gsap.set(currInner, { yPercent: 0, force3D: true });
+      window.gsap.set(nextEl, { yPercent: 0, zIndex: 1, force3D: true });
+      if (nextInner) window.gsap.set(nextInner, { yPercent: 0, force3D: true });
+      state.slideAnimating = false;
+    },
+  });
+
+  tl.addLabel('start', 0)
+    .to(currEl, { yPercent: -100 * dir }, 'start')
+    .fromTo(nextEl, { yPercent: 100 * dir }, { yPercent: 0 }, 'start');
 
   if (currInner) {
-    window.gsap.to(currInner, {
-      yPercent: dir > 0 ? 30 : -30,
-      duration: 1.5,
-      ease: 'power4.inOut',
-    });
+    tl.to(currInner, { yPercent: 30 * dir }, 'start');
   }
-  window.gsap.to(nextEl, {
-    yPercent: 0,
-    duration: 1.5,
-    ease: 'power4.inOut',
-  });
   if (nextInner) {
-    window.gsap.to(nextInner, {
-      yPercent: 0,
-      duration: 1.5,
-      ease: 'power4.inOut',
-      onComplete: () => {
-        currEl.classList.remove('is-visible');
-        window.gsap.set(currEl, { clearProps: 'all' });
-        if (currInner) window.gsap.set(currInner, { clearProps: 'all' });
-        window.gsap.set(nextEl, { clearProps: 'zIndex' });
-        state.slideAnimating = false;
-      },
-    });
-  } else {
-    state.slideAnimating = false;
+    tl.fromTo(nextInner, { yPercent: -30 * dir }, { yPercent: 0 }, 'start');
   }
 }
 
@@ -1432,13 +1510,14 @@ function handleRoute() {
 
   updateSeoMeta(
     'Colle$ttye – Noida Rapper | MR Sector 50 & Bluntonomics',
-    'Official site of Colle$ttye, the Noida (UP16) rapper behind Bluntonomics featuring Wiz Khalifa via D36 / Sony Music India and the 2026 album MR Sector 50.',
+    'Colle$ttye is the Noida (UP16) rapper behind Bluntonomics featuring Wiz Khalifa via D36 / Sony Music India and the 2026 album MR Sector 50.',
     'Colle$ttye – Noida Rapper | MR Sector 50 & Bluntonomics ft. Wiz Khalifa'
   );
   killNextWorkTriggers();
   state.route = 'home';
   document.body.classList.add('is--home');
   showView('view-home');
+  syncDisclaimerOffset();
   setEdgeNav({
     leftLabel: 'Discography',
     leftAction: () => {
@@ -1459,6 +1538,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initKineticLogo();
   initScrollBar();
   initLenis();
+  syncDisclaimerOffset();
   initMatterPhysics();
   handleRoute();
 
@@ -1494,6 +1574,15 @@ document.addEventListener('DOMContentLoaded', () => {
     creditsLink.addEventListener('mouseenter', () => { creditsLink.textContent = 'Noida · D36 / Sony Music'; });
     creditsLink.addEventListener('mouseleave', () => { creditsLink.textContent = 'Credits'; });
   }
+
+  const disclaimerEl = qs('#site-disclaimer');
+  if (disclaimerEl && typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncDisclaimerOffset).observe(disclaimerEl);
+  }
+  syncDisclaimerOffset();
+  window.addEventListener('resize', syncDisclaimerOffset);
+  window.addEventListener('hashchange', syncDisclaimerOffset);
+  requestAnimationFrame(syncDisclaimerOffset);
 
   document.addEventListener('click', (e) => {
     const slideBtn = e.target.closest('[data-open-slideout]');
