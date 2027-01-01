@@ -348,6 +348,13 @@ body.work-single .c-header--inner {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+  transition: none;
+}
+body.work-single .c-header--inner_logo {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: none;
 }
 
 .c-header--inner_logo {
